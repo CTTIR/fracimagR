@@ -1,0 +1,36 @@
+{
+  "upload_type": "software",
+  "title": "fracimagR: Fracture Imaging: Classifications, Radiograph Geometry and CT Fracture Measures",
+  "version": "0.1.0",
+  "description": "<p>fracimagR provides building blocks for fracture imaging in trauma research and teaching: fracture classifications as vectorised functions (AO/OTA 2018 code parser, Genant vertebral fracture grades, AO Spine thoracolumbar classification with TL AOSIS, TLICS, SLIC, Young-Burgess, Tile, Letournel, Garden, Pauwels, Neer, Schatzker, Weber, Sanders, Gustilo-Anderson, RUST and mRUST), radiograph geometry from landmarks (distal radius parameters, Boehler and Gissane angles, Pauwels angle, tip-apex distance, ankle clear spaces), and CT fracture measures from masks (fragment labelling, fracture gap, step-off and 3D gap area, rigid registration to the mirrored contralateral side, vertebral body heights with Genant grades, kyphosis, canal compromise, trabecular attenuation, callus volume and cortical bridging). It reads NIfTI, MetaImage and DICOM (including DICOM SEG) in pure R and catalogues open fracture imaging datasets with their licences. Synthetic phantoms with known fractures let every example run without patient data.</p>",
+  "creators": [
+    {
+      "name": "Heller, R.",
+      "affiliation": "Ulm University"
+    }
+  ],
+  "contributors": [],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "fracture",
+    "trauma",
+    "computed-tomography",
+    "radiographs",
+    "ao-ota-classification",
+    "vertebral-fracture",
+    "medical-imaging",
+    "r-package",
+    "rstats"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CTTIR/fracimagR",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Prepared draft. Not yet published."
+}

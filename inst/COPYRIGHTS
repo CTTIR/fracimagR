@@ -1,0 +1,21 @@
+Third-party material in fracimagR
+
+fracimagR bundles no third-party images or segmentations.
+
+The example phantoms in inst/extdata/phantom/ (CT volumes, label maps and
+radiograph landmark tables) are drawn from geometric shapes by
+data-raw/make_fracture_phantom.R and data-raw/make_radiograph_landmarks.R
+and are covered by the package's MIT licence. The synthetic DICOM files in
+inst/extdata/dicom/ were written by data-raw/make_example_dicom.py and
+contain no data of a real person.
+
+The AO/OTA code tables in inst/extdata/ao/ list the code letters and
+numbers of the AO/OTA Fracture and Dislocation Classification Compendium
+2018 (Meinberg et al. 2018, doi:10.1097/BOT.0000000000001063) with short
+descriptions written for this package; no text or figures of the
+compendium are reproduced.
+
+Validation results in validation/results/ are summary numbers computed on
+open datasets listed by frx_datasets(); no images, labels or other
+derived data of these datasets are distributed. VerSe (CC BY-SA 4.0):
+any coefficients fitted on VerSe are marked with their provenance.

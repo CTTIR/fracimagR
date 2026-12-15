@@ -1,0 +1,250 @@
+---
+title: "Radiograph geometry: distal radius, calcaneus, hip and ankle"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Radiograph geometry: distal radius, calcaneus, hip and ankle}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 5.5, dpi = 96)
+```
+
+```{r setup, message = FALSE}
+library(fracimagR)
+library(ggplot2)
+```
+
+Many fracture measurements on plain radiographs are pure geometry: a few
+points placed by a reader, a shaft axis, a perpendicular and an angle.
+`fracimagR` measures them from landmark tables, so the same code serves
+teaching, reader studies and the checking of automatic landmark detectors.
+This vignette uses synthetic landmark sets with known answers that ship
+with the package (0.1 mm per pixel).
+
+```{r}
+ph <- function(f) {
+  read_landmarks(system.file("extdata", "phantom", f, package = "fracimagR"))
+}
+truth <- read.csv(system.file("extdata", "phantom", "truth_radiograph.csv",
+                              package = "fracimagR"))
+truth[, c("set", "measure", "value", "unit")]
+```
+
+## Landmarks
+
+`landmarks_template()` lists the points each measurement needs, with a
+short description of where to place them. Landmarks can be collected in
+any viewer and saved as a CSV (`name`, `x`, `y` in pixels, `y` downwards)
+or as a 3D Slicer markups file (`.fcsv`, `.mrk.json`), which
+`read_landmarks()` reads.
+
+```{r}
+landmarks_template("distal_radius_pa")
+pa <- ph("landmarks_radius_pa.csv")
+pa
+```
+
+## Distal radius
+
+Radial inclination, radial height and ulnar variance come from the
+posteroanterior view, volar tilt from the lateral view. Every measure is
+taken in the frame of the radial shaft axis, so a left or a right wrist,
+a flipped image or a rotated forearm give the same numbers.
+
+```{r}
+c(inclination = radial_inclination(pa, pixel_spacing = 0.1),
+  height = radial_height(pa, pixel_spacing = 0.1),
+  ulnar_variance = ulnar_variance(pa, pixel_spacing = 0.1))
+lat <- ph("landmarks_radius_lateral.csv")
+volar_tilt(lat, pixel_spacing = 0.1)
+```
+
+The figures draw the shaft axis (blue), the perpendiculars that define
+each measure (green) and the measured lines (orange). Here the landmarks
+sit on a simple synthetic radiograph built from the same geometry.
+
+```{r, include = FALSE}
+# A schematic radiograph: bone bright, soft tissue grey, drawn in the frame
+# of the shaft axis of a landmark set (only for the figures).
+schematic <- function(lm, spacing, origin, toward, inside) {
+  m <- split(lm[, c("x", "y")], lm$name)
+  p <- function(n) unlist(m[[n]]) * spacing
+  u <- p("shaft_distal") - p("shaft_proximal")
+  u <- u / sqrt(sum(u^2))
+  w <- c(-u[2], u[1])
+  if (sum((p(toward) - p(origin)) * w) < 0) w <- -w
+  nr <- ceiling(max(lm$y) + 60)
+  nc <- ceiling(max(lm$x) + 60)
+  xy <- expand.grid(row = seq_len(nr), col = seq_len(nc))
+  d <- sweep(cbind(xy$col - 1, xy$row - 1) * spacing, 2, p(origin))
+  t <- as.vector(d %*% u)
+  s <- as.vector(d %*% w)
+  set.seed(1)
+  v <- 0.15 + 0.03 * stats::rnorm(nrow(xy))
+  soft <- s > -25 & s < 45
+  v[soft] <- v[soft] + 0.12
+  v[inside(t, s)] <- 0.8 + 0.03 * stats::rnorm(sum(inside(t, s)))
+  matrix(v, nr, nc)
+}
+taper <- function(t) 5 * pmin(1, pmax(0, -t / 40))
+img_pa <- schematic(pa, 0.1, "ulnar_corner", "radial_styloid",
+  function(t, s) {
+    radius <- s >= taper(t) & s <= 25.9 - taper(t) &
+      t <= 11 / 25.9 * s & t >= -90
+    ulna <- s <= -2 & s >= -15 & t <= 1 & t >= -90
+    radius | ulna
+  })
+img_lat <- schematic(lat, 0.1, "volar_rim", "dorsal_rim",
+  function(t, s) {
+    s >= taper(t) & s <= 20 - taper(t) & t <= tan(-15 * pi / 180) * s &
+      t >= -90
+  })
+```
+
+```{r radius-pa, fig.height = 6}
+plot_radiograph_landmarks(pa, image = img_pa, pixel_spacing = 0.1) +
+  ggtitle("Distal radius, posteroanterior view")
+```
+
+```{r radius-lateral, fig.height = 6}
+plot_radiograph_landmarks(lat, image = img_lat, pixel_spacing = 0.1) +
+  ggtitle("Distal radius, lateral view", "15 degrees of dorsal tilt")
+```
+
+`distal_radius_panel()` puts the four parameters next to approximate
+reference ranges (`distal_radius_normals()`; replace them with the values
+of your own reference population) and adds the radiographic thresholds of
+the AAOS guideline and the instability factors of Lafontaine et al.
+
+```{r}
+panel <- distal_radius_panel(pa, lat, pixel_spacing = 0.1,
+                             reference_height = 12, age = 67,
+                             dorsal_comminution = TRUE)
+panel
+attr(panel, "aaos")
+attr(panel, "lafontaine")
+```
+
+A reference chart shows at a glance which parameters lie outside their
+range, here before and after a simulated reduction that restores 8 degrees
+of volar tilt.
+
+```{r reference-chart, fig.height = 3.6}
+reduced <- lat
+i <- reduced$name == "dorsal_rim"
+v <- reduced[reduced$name == "volar_rim", c("x", "y")]
+# rotate the dorsal rim about the volar rim until the tilt is +8 degrees
+rot <- function(p, c0, a) {
+  a <- a * pi / 180
+  d <- p - c0
+  c0 + c(cos(a) * d[1] - sin(a) * d[2], sin(a) * d[1] + cos(a) * d[2])
+}
+for (a in seq(0, 40, by = 0.01)) {
+  cand <- reduced
+  cand[i, c("x", "y")] <- as.list(rot(unlist(lat[i, c("x", "y")]), unlist(v), -a))
+  if (volar_tilt(cand, 0.1) >= 8) break
+}
+after <- distal_radius_panel(pa, cand, pixel_spacing = 0.1)
+both <- rbind(cbind(panel, stage = "injury"), cbind(after, stage = "after reduction"))
+both$stage <- factor(both$stage, c("injury", "after reduction"))
+ggplot(both, aes(y = stage)) +
+  geom_rect(aes(xmin = low, xmax = high, ymin = -Inf, ymax = Inf),
+            data = panel, inherit.aes = FALSE, fill = "#009E73", alpha = 0.15) +
+  geom_point(aes(x = value, colour = within_reference), size = 3) +
+  scale_colour_manual(values = c(`TRUE` = "#0072B2", `FALSE` = "#D55E00"),
+                      name = "within reference") +
+  facet_wrap(~ measure, scales = "free_x", nrow = 1) +
+  labs(x = NULL, y = NULL) +
+  theme_frx()
+```
+
+## Calcaneus
+
+The Boehler angle is signed: it turns negative when the posterior facet
+sinks below the line from the anterior process to the tuberosity, as in a
+depressed joint fracture. The definition of the Gissane angle varies
+between sources; compare it only with references that use the same
+landmarks.
+
+```{r}
+cal <- ph("landmarks_calcaneus_lateral.csv")
+c(boehler = bohler_angle(cal), gissane = gissane_angle(cal))
+depressed <- cal
+j <- depressed$name == "posterior_facet"
+depressed$y[j] <- depressed$y[j] + 70   # 7 mm lower
+bohler_angle(depressed)
+```
+
+```{r calcaneus, fig.height = 4.2}
+plot_radiograph_landmarks(cal, pixel_spacing = 0.1) +
+  ggtitle("Calcaneus: intact posterior facet")
+plot_radiograph_landmarks(depressed, pixel_spacing = 0.1,
+                          measures = "bohler") +
+  ggtitle("Calcaneus: posterior facet depressed by 7 mm")
+```
+
+## Femoral neck and hip fixation
+
+The Pauwels angle of the fracture line depends on its reference: the
+original horizontal or a perpendicular to the femoral shaft axis. In the
+phantom the shaft is tilted by 8 degrees, so the two definitions differ by
+8 degrees; `pauwels()` turns either angle into the Pauwels type.
+
+```{r}
+hip <- ph("landmarks_hip_ap.csv")
+c(horizontal = pauwels_angle(hip, "horizontal"),
+  shaft_perpendicular = pauwels_angle(hip, "shaft_perpendicular"),
+  garden_index = garden_alignment_index(hip))
+```
+
+```{r hip, fig.height = 6}
+plot_radiograph_landmarks(hip, pixel_spacing = 0.1,
+                          measures = c("pauwels", "garden_alignment", "tip_apex")) +
+  ggtitle("Proximal femur", "Pauwels angle, Garden alignment index and lag screw")
+```
+
+The tip-apex distance adds the distances from the tip of the lag screw to
+the apex of the femoral head on the anteroposterior and lateral views,
+each corrected for magnification with the known screw diameter.
+
+```{r}
+tip_apex_distance(hip, ph("landmarks_hip_lateral.csv"), true_diameter = 10.5)
+```
+
+## Ankle mortise
+
+Clear spaces are measured parallel to the tibial plafond. No threshold is
+applied unless one is given, because limits vary with the source,
+projection and loading.
+
+```{r ankle, fig.height = 4}
+ank <- ph("landmarks_ankle_mortise.csv")
+medial_clear_space(ank, pixel_spacing = 0.1, threshold = 4)
+plot_radiograph_landmarks(ank, pixel_spacing = 0.1) +
+  ggtitle("Ankle mortise")
+```
+
+## Radiographs and annotations
+
+`read_radiograph()` reads PNG (including the 16-bit images of
+GRAZPEDWRI-DX), JPEG and DICOM radiographs; for DICOM the pixel spacing is
+taken from the file. `read_annotations()` turns COCO, YOLO, Pascal VOC,
+VGG and Supervisely (GRAZPEDWRI-DX) annotations into one table, and
+`detection_metrics()` compares detector output with them.
+
+```{r}
+truth_boxes <- data.frame(image = c("a", "a", "b"),
+                          xmin = c(10, 50, 5), ymin = c(10, 50, 5),
+                          xmax = c(30, 80, 25), ymax = c(30, 80, 25))
+pred <- data.frame(image = c("a", "a", "b", "b"),
+                   xmin = c(11, 100, 6, 40), ymin = c(9, 100, 5, 40),
+                   xmax = c(31, 120, 24, 60), ymax = c(31, 120, 26, 60),
+                   score = c(0.9, 0.8, 0.7, 0.2))
+detection_metrics(pred, truth_boxes, iou = 0.5)
+```
+
+The measurement functions are research and teaching tools; they do not
+replace the reading of the radiograph.

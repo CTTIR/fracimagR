@@ -1,0 +1,13 @@
+phantom,label,name,n_voxels,volume_ml
+pelvis_apc,1,sacrum,63672,509.376
+pelvis_apc,11,left hip,15452,123.616
+pelvis_apc,12,left pubic fragment,2787,22.296
+pelvis_apc,21,right hip,18375,147
+femoral_neck,1,head-neck fragment,50762,50.762
+femoral_neck,2,shaft fragment,76268,76.268
+articular,1,main fragment,41280,41.28
+articular,2,split fragment,21600,21.6
+articular,3,depressed fragment,6048,6.048
+shaft_callus,1,proximal fragment,12960,12.96
+shaft_callus,2,distal fragment,12720,12.72
+shaft_callus,4,callus,10320,10.32

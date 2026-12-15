@@ -1,0 +1,77 @@
+---
+title: "Validation on phantoms and open data"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", echo = FALSE)
+```
+
+```{r setup, message = FALSE}
+library(fracimagR)
+res <- function(f) {
+  p <- file.path("..", "..", "validation", "results", f)
+  if (file.exists(p)) utils::read.csv(p, check.names = FALSE) else NULL
+}
+show <- function(f) {
+  x <- res(f)
+  if (is.null(x)) cat("Not run yet.\n") else knitr::kable(x, digits = 3)
+}
+```
+
+This article reports how the measurements of `fracimagR` perform on the
+synthetic phantoms shipped with the package and on open fracture datasets.
+The scripts are in the `validation/` folder of the source repository; each
+reads its data from an environment variable (for example `FRX_PENGWIN_DIR`)
+and skips when the variable is unset. Only numbers are reported: no images
+or derived data of the datasets are shared here, and datasets with
+non-commercial or ShareAlike licences are used for validation only (see
+`frx_datasets()` for the licences).
+
+## V0: phantoms
+
+Every CT and radiograph measurement against the values the phantoms were
+built with.
+
+```{r}
+show("v0-phantoms.csv")
+```
+
+## V1: Genant grades on VerSe'19
+
+Vertebral heights measured from the VerSe'19 reference masks, graded with
+the Genant thresholds and compared with the grades of the dataset's
+readers (Loeffler et al. 2020). Thresholds and an ordinal model were fitted
+on the training and validation cases and tested on the test cases.
+
+```{r}
+show("v1-verse19-genant.csv")
+```
+
+## V3 and V4: pelvic fragments on PENGWIN 2024
+
+Fragment labelling by threshold and connected components, tuned by
+cross-validation, against the PENGWIN fragment labels; and plausibility of
+the mirror-and-register displacement.
+
+```{r}
+show("v3-pengwin-fragments.csv")
+show("v4-pengwin-mirror.csv")
+```
+
+## V6 and V7: radiograph annotations
+
+Reading FracAtlas annotations in all four formats, and parsing the AO/OTA
+codes of GRAZPEDWRI-DX.
+
+```{r}
+show("v6-fracatlas-annotations.csv")
+show("v7-grazpedwri-ao.csv")
+```
+
+## V8, V9 and CTPelvic1K
+
+```{r}
+show("v8-platif.csv")
+show("v9-spinemets-dicom-seg.csv")
+show("v10-ctpelvic1k-bone-mask.csv")
+```

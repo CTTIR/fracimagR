@@ -1,0 +1,156 @@
+url: https://cttir.github.io/fracimagR/
+
+template:
+  package: themakR
+
+development:
+  mode: auto
+
+articles:
+  - title: Get started
+    navbar: ~
+    contents:
+      - getting-started
+  - title: Topics
+    navbar: Topics
+    contents:
+      - classifications
+      - spine-genant
+      - pelvic-fragments
+      - radiograph-geometry
+      - healing
+      - articles/open-data-validation
+
+reference:
+  - title: AO/OTA classification
+    contents:
+      - ao_parse
+  - title: Spine classifications
+    contents:
+      - genant_grade
+      - aospine_tl
+      - tlics
+      - slic
+  - title: Pelvis and limb classifications
+    contents:
+      - young_burgess
+      - tile_class
+      - letournel_class
+      - matta_reduction
+      - garden
+      - pauwels
+      - neer_parts
+      - schatzker
+      - weber
+      - sanders
+      - gustilo_anderson
+  - title: Healing
+    contents:
+      - rust
+      - callus_volume
+      - cortical_bridging
+  - title: Radiograph geometry
+    contents:
+      - landmarks_template
+      - read_landmarks
+      - radial_inclination
+      - distal_radius_panel
+      - distal_radius_normals
+      - bohler_angle
+      - pauwels_angle
+      - tip_apex_distance
+      - medial_clear_space
+      - plot_radiograph_landmarks
+  - title: Radiographs and annotations
+    contents:
+      - read_radiograph
+      - read_annotations
+      - detection_metrics
+  - title: CT bone and fragments
+    contents:
+      - bone_mask_hu
+      - label_fragments
+      - fragment_table
+      - fragment_contacts
+      - fracture_gap
+      - step_off
+      - gap_area_3d
+      - articular_map
+      - plot_articular_map
+      - fracture_plane
+      - pengwin_labels
+  - title: Registration and displacement
+    contents:
+      - fragment_points
+      - mirror_contralateral
+      - register_rigid_icp
+      - fragment_displacement
+  - title: Spine CT
+    contents:
+      - verse_labels
+      - vertebral_frame
+      - vertebral_heights
+      - genant_from_mask
+      - plot_vertebral_heights
+      - plot_genant_chart
+      - kyphosis_angle
+      - canal_compromise
+      - l1_trabecular_hu
+  - title: Labels, volumes and agreement
+    contents:
+      - frx_labels
+      - label_volumes
+      - label_components
+      - clean_mask
+      - segmentation_agreement
+      - instance_agreement
+      - grade_agreement
+  - title: Images
+    contents:
+      - read_image
+      - frx_image
+      - reorient_ras
+      - voxel_to_world
+      - read_mha
+  - title: DICOM
+    contents:
+      - read_dicom_header
+      - read_dicom_series
+      - read_dicom_seg
+      - extract_dicom_metadata
+      - anonymize_dicom
+      - convert_batch
+      - convert_dcm2niix
+  - title: Plots and 3D
+    contents:
+      - plot_slice
+      - plot_label_volumes
+      - pal_fracture
+      - theme_frx
+      - bone_mesh
+      - plot_mesh_3d
+      - view_3d
+      - view_ct
+  - title: Quality control
+    contents:
+      - create_qc_log
+      - update_qc_log
+      - validate_qc_log
+      - integrity_summary
+  - title: Teaching and data
+    contents:
+      - frx_example
+      - frx_datasets
+      - download_dataset
+      - frx_cache_dir
+  - title: External tools
+    contents:
+      - totalseg_bones
+      - totalseg_bone_rois
+      - nnunet_predict
+      - yolo_detect
+      - check_tools
+      - frx_python
+  - title: Package
+    contents:
+      - fracimagR-package

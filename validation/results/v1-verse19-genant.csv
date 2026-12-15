@@ -1,0 +1,11 @@
+"split","rule","n_vertebrae","n_fractures","agreement","kappa","sens_ge1","spec_ge1","sens_ge2","spec_ge2","auc_ge1","auc_ge2"
+"test","Genant 20/25/40, posterior reference",294,64,0.8401,0.7067,0.5,0.9826,0.625,0.9924,0.8337,0.8664
+"test","Genant 20/25/40, adjacent reference",294,64,0.8159,0.7191,0.4262,0.9815,0.5806,0.9959,0.7057,0.9263
+"test","Genant 20/25/40, larger of both",294,64,0.8503,0.8121,0.5781,0.9696,0.7812,0.9885,0.8633,0.9508
+"training+validation","Genant 20/25/40, posterior reference",779,181,0.8023,0.554,0.4088,0.9783,0.4255,0.9942,0.7668,0.7849
+"training+validation","Genant 20/25/40, adjacent reference",779,181,0.7802,0.5662,0.2768,0.9842,0.4022,0.9985,0.6879,0.8155
+"training+validation","Genant 20/25/40, larger of both",779,181,0.8062,0.7128,0.4807,0.9666,0.5745,0.9942,0.8157,0.8894
+"test","calibrated 18/20/24, posterior reference",294,64,0.7993,0.7213,0.5156,0.9652,0.8125,0.9618,NA,NA
+"test","calibrated 16/19/25, adjacent_mean reference",294,64,0.8123,0.7616,0.4754,0.963,0.8065,0.9756,NA,NA
+"test","calibrated 18/24/31, larger of both reference",294,64,0.8265,0.8149,0.6094,0.9478,0.8125,0.9885,NA,NA
+"test","ordinal model (polr) of five height ratios",277,61,0.8123,0.6694,0.3607,0.9907,0.6774,0.9878,NA,NA

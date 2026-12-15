@@ -1,0 +1,245 @@
+---
+title: "Fracture classifications as code"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Fracture classifications as code}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.5, dpi = 96)
+```
+
+```{r setup, message = FALSE}
+library(fracimagR)
+library(ggplot2)
+```
+
+Fracture research codes the same injury in many ways: AO/OTA codes in
+registries, Genant grades for vertebral fractures, scores such as TLICS for
+treatment studies. In `fracimagR` each classification is a vectorised
+function that checks its input, refuses impossible values and cites its
+source in the help page. Where a definition leaves room (a reference
+height, a boundary, a threshold quoted differently by different authors)
+the choice is an argument with a documented default, so it can be reported
+with the results.
+
+The functions are for research and teaching. They encode definitions; they
+do not make treatment decisions.
+
+## AO/OTA codes
+
+`ao_parse()` reads the 2018 grammar, the older hyphenated form and the
+pediatric form, and returns one row per code.
+
+```{r ao}
+codes <- c("2R3A2.1", "2R3C1.2", "31B2.1(a)[2]", "42A1b", "23-A2.1",
+           "23r-M/2.1", "22u-D/4.1", "61B1", "44B1[3]", "2R3D2.1")
+p <- ao_parse(codes)
+p[, c("code", "format", "valid", "bone_name", "segment_name", "type",
+      "group", "subgroup")]
+ao_describe(codes[1:4])
+```
+
+Invalid codes are kept with the reason, so they can be counted and
+corrected rather than silently dropped:
+
+```{r ao-invalid}
+p[!p$valid, c("input", "message")]
+```
+
+A registry export often holds several codes in one field; they are split,
+and `id` points back to the record:
+
+```{r ao-split}
+ao_parse(c("23r-M/2.1; 23u-M/2.1", "2R3A2.1"))[, c("id", "code")]
+```
+
+A small demonstration set shows the kind of overview a parsed code column
+gives at once:
+
+```{r ao-chart, fig.height = 4}
+demo <- c(rep("2R3A2.1", 9), rep("2R3C1.1", 4), rep("2U3A1.1", 3),
+          rep("31B2.1", 5), rep("31A1.2", 6), rep("42A1b", 3),
+          rep("42B2c", 2), rep("44B1.1", 5), rep("61B1.1", 3),
+          rep("23r-M/2.1", 7), rep("23r-E/2.1", 2))
+pd <- ao_parse(demo)
+pd$type_label <- ifelse(pd$format == "pediatric",
+                        paste("child", pd$child_region),
+                        paste("type", pd$type))
+pd$site <- ifelse(is.na(pd$segment_name), pd$bone_name, pd$segment_name)
+ggplot(pd, aes(y = reorder(site, site, length), fill = type_label)) +
+  geom_bar() +
+  scale_fill_viridis_d(end = 0.9) +
+  labs(x = "Fractures", y = NULL, fill = NULL,
+       title = "Parsed AO/OTA codes by segment and type") +
+  theme_frx()
+```
+
+The package ships code tables written for it (bone and segment names, the
+generic meaning of the types A, B and C); it does not reproduce the
+compendium. Segments with their own type definitions are parsed, and the
+`message` column says that their meaning is not tabulated.
+
+## Vertebral fractures: Genant grades
+
+`genant_grade()` turns the anterior, middle and posterior heights of a
+vertebral body into a height reduction, a grade and a morphology type.
+The chart shows the grade for every combination of the ratios Ha/Hp and
+Hm/Hp with the posterior height as reference (the VerSe limits 20, 25 and
+40 %).
+
+```{r genant-chart, fig.height = 5.2, fig.width = 6.4}
+grid <- expand.grid(ra = seq(0.4, 1.05, by = 0.005),
+                    rm = seq(0.4, 1.05, by = 0.005))
+g <- genant_grade(ha = grid$ra * 25, hm = grid$rm * 25, hp = 25)
+grid$grade <- factor(g$grade, levels = 0:3,
+                     labels = c("0 normal", "1 mild", "2 moderate", "3 severe"))
+examples <- data.frame(ra = c(0.95, 0.72, 0.98, 0.55),
+                       rm = c(0.93, 0.85, 0.70, 0.62),
+                       what = c("normal", "wedge", "biconcave", "severe wedge"))
+ggplot(grid, aes(ra, rm, fill = grade)) +
+  geom_raster() +
+  geom_point(data = examples, aes(ra, rm), inherit.aes = FALSE,
+             shape = 21, fill = "white", size = 2.5) +
+  geom_text(data = examples, aes(ra, rm, label = what), inherit.aes = FALSE,
+            nudge_y = 0.03, size = 3.2) +
+  scale_fill_manual(values = c("#E8EEF2", "#F2C14E", "#E07A2E", "#A63D40")) +
+  coord_equal(expand = FALSE) +
+  labs(x = "Anterior / posterior height (Ha/Hp)",
+       y = "Middle / posterior height (Hm/Hp)", fill = "Genant grade",
+       title = "Genant grades from height ratios") +
+  theme_frx()
+```
+
+```{r genant}
+genant_grade(ha = c(25, 18, 24.5, 14), hm = c(24.5, 23, 18.5, 15),
+             hp = c(25, 25, 25, 25))
+```
+
+With the posterior height as reference a crush, in which the whole body
+loses height, cannot be seen. A reference from the adjacent normal levels
+reveals it:
+
+```{r genant-crush}
+genant_grade(ha = 15, hm = 15, hp = 15, ref = "posterior")$grade
+genant_grade(ha = 15, hm = 15, hp = 15, ref = "adjacent_mean",
+             ref_height = 25)[, c("reduction_pct", "grade", "morphology")]
+```
+
+The limits themselves are approximate in the original method. The
+boundary rule and the thresholds are arguments:
+
+```{r genant-boundary}
+r <- c(20, 25, 40)
+data.frame(reduction_pct = r,
+           verse = genant_from_ratio(r),
+           upper_inclusive = genant_from_ratio(r, boundary = "upper_inclusive"))
+```
+
+`grade_agreement()` compares grades, for example measured grades with a
+reader's: exact agreement, weighted kappa, and sensitivity and
+specificity for "grade 1 or more" and "grade 2 or more".
+
+```{r agreement}
+reader <- c(0, 0, 1, 2, 3, 0, 1, 2, 0, 3)
+measured <- c(0, 1, 1, 2, 2, 0, 0, 2, 0, 3)
+grade_agreement(reader, measured, levels = 0:3)
+```
+
+## Thoracolumbar and subaxial spine injuries
+
+`aospine_tl()` codes morphology, neurology and modifiers of the AO Spine
+thoracolumbar classification and adds the TL AOSIS points (Kepler et al.
+2016). The map shows the score of every morphology and neurology
+combination without modifiers:
+
+```{r aosis, fig.height = 3.8}
+m <- c("A0", "A1", "A2", "A3", "A4", "B1", "B2", "B3", "C")
+n <- c("N0", "N1", "N2", "N3", "N4", "NX")
+tab <- expand.grid(morphology = m, neurology = n, stringsAsFactors = FALSE)
+tab$points <- tl_aosis(tab$morphology, tab$neurology)
+ggplot(tab, aes(morphology, neurology, fill = points)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = points), size = 3.4) +
+  scale_fill_viridis_c(option = "magma", begin = 0.3, direction = -1) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Morphology", y = "Neurology", fill = "TL AOSIS",
+       title = "Thoracolumbar AO Spine Injury Score") +
+  theme_frx()
+```
+
+```{r aospine}
+aospine_tl(c("A1", "A4", "B2"), neurology = c("N0", "N3", "NX"),
+           m1 = c(FALSE, FALSE, TRUE))
+```
+
+TLICS and SLIC follow the same pattern: points per component, a total and
+the suggestion bands of the original papers.
+
+```{r tlics}
+tlics(c("compression", "burst", "distraction"),
+      plc = c("intact", "indeterminate", "injured"),
+      neurology = c("intact", "root", "incomplete"))
+slic(c("compression", "translation"), dlc = c("intact", "disrupted"),
+     neurology = c("intact", "incomplete"), cord_compression = c(FALSE, TRUE))
+```
+
+## Pelvis and acetabulum
+
+```{r pelvis}
+young_burgess(c("LC", "LC", "APC", "APC", "APC", "VS"),
+              iliac_wing = c(FALSE, TRUE, NA, NA, NA, NA),
+              symphysis_mm = c(NA, NA, 18, 32, 40, NA),
+              anterior_si = c(NA, NA, FALSE, TRUE, TRUE, NA),
+              complete_si = c(NA, NA, FALSE, FALSE, TRUE, NA))
+tile_class(c("stable", "unstable", "unstable"),
+           c("stable", "stable", "unstable"),
+           pattern = c(NA, "open_book", "unilateral"))
+letournel_class(c("PW", "TPW", "BC"))
+matta_reduction(c(0.8, 2.4, 4.1))
+```
+
+## Limbs
+
+```{r limbs}
+garden(c(FALSE, TRUE, TRUE, TRUE), c(NA, "none", "partial", "full"))
+pauwels(c(25, 42, 63))
+neer_parts(gt_mm = c(2, 15, 15), lt_mm = c(0, 0, 12), neck_mm = c(3, 4, 20))
+schatzker(c("lateral", "lateral", "medial", "bicondylar"),
+          c("split", "split_depression", NA, NA))
+weber(c("below", "at", "above"))
+sanders(c("A", "BC", "ABC"), displacement_mm = c(3, 4, 6))
+gustilo_anderson(wound_cm = c(0.5, 3, 12),
+                 extensive_soft_tissue = c(FALSE, FALSE, TRUE),
+                 flap_needed = c(FALSE, FALSE, TRUE))
+```
+
+The Pauwels type depends on how the angle was measured; the reference line
+travels with the result:
+
+```{r pauwels-ref}
+attr(pauwels(55, ref = "shaft_perpendicular"), "ref")
+```
+
+## Fracture healing on radiographs
+
+RUST and mRUST score the four cortices seen on two views. A healing course
+over four visits:
+
+```{r rust, fig.height = 3.6}
+visits <- mrust(ap_medial = c(1, 2, 3, 4), ap_lateral = c(1, 2, 3, 4),
+                lat_anterior = c(1, 2, 2, 3), lat_posterior = c(1, 1, 3, 4))
+visits$week <- c(2, 6, 12, 20)
+visits
+ggplot(visits, aes(week, total)) +
+  geom_hline(yintercept = 13, linetype = 2, colour = "grey50") +
+  geom_line(colour = "#2C5F8A") +
+  geom_point(aes(shape = union), size = 3, colour = "#2C5F8A") +
+  scale_y_continuous(limits = c(4, 16), breaks = seq(4, 16, 2)) +
+  labs(x = "Weeks after injury", y = "mRUST total", shape = "Union",
+       title = "mRUST over time", subtitle = "Dashed: cut-off 13 (an argument)") +
+  theme_frx()
+```

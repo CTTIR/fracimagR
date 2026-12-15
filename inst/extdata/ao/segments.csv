@@ -1,0 +1,16 @@
+bone,segment,name,class
+1,1,proximal humerus,special
+1,2,humeral shaft,diaphysis
+1,3,distal humerus,end
+2,1,proximal forearm,end
+2,2,forearm shaft,diaphysis
+2,3,distal forearm,end
+3,1,proximal femur,special
+3,2,femoral shaft,diaphysis
+3,3,distal femur,end
+4,1,proximal tibia,end
+4,2,tibial shaft,diaphysis
+4,3,distal tibia,end
+4,4,malleolar segment,special
+6,1,pelvic ring,pelvic_ring
+6,2,acetabulum,special

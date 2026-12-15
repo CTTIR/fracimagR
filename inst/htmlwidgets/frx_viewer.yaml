@@ -1,0 +1,5 @@
+dependencies:
+  - name: frx-viewer-style
+    version: 1.0.0
+    src: htmlwidgets
+    stylesheet: frx_viewer.css
