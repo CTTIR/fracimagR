@@ -1,0 +1,18 @@
+code,name,region,segments,tabulated,note
+1,humerus,upper limb,1;2;3,TRUE,
+2,radius and ulna,upper limb,1;2;3,TRUE,2018 codes name the bone with a letter: 2R radius and 2U ulna
+2R,radius,upper limb,1;2;3,TRUE,
+2U,ulna,upper limb,1;2;3,TRUE,
+3,femur,lower limb,1;2;3,TRUE,
+4,tibia,lower limb,1;2;3;4,TRUE,segment 4 is the malleolar segment
+4F,fibula,lower limb,1;2;3;4,FALSE,bone letter F accepted provisionally; not checked against the compendium
+5,spine,axial skeleton,,FALSE,spine codes are accepted but not tabulated; use the AO Spine classifications
+6,pelvis,axial skeleton,1;2,TRUE,61 pelvic ring; 62 acetabulum
+7,hand,upper limb,,FALSE,hand and carpal bone codes are accepted but not tabulated
+8,foot,lower limb,,FALSE,foot bone codes other than 81 and 82 are accepted but not tabulated
+9,craniomaxillofacial,head,,FALSE,craniomaxillofacial codes are accepted but not tabulated
+14,scapula,upper limb,,FALSE,special two-digit bone code; morphology not tabulated
+15,clavicle,upper limb,,FALSE,special two-digit bone code; morphology not tabulated
+34,patella,lower limb,,FALSE,special two-digit bone code; morphology not tabulated
+81,talus,lower limb,,FALSE,special two-digit bone code; morphology not tabulated
+82,calcaneus,lower limb,,FALSE,special two-digit bone code; morphology not tabulated

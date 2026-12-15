@@ -1,0 +1,75 @@
+Package: fracimagR
+Title: Fracture Imaging: Classifications, Radiograph Geometry and CT Fracture Measures
+Version: 0.1.0
+Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
+                   email = "raban.heller@uni-ulm.de",
+      comment = c(affiliation = "Ulm University"))
+Description: Building blocks for fracture imaging in trauma research and
+    teaching. Encodes fracture classifications as vectorised functions:
+    a parser for the AO/OTA Fracture and Dislocation Classification
+    Compendium 2018 code grammar (Meinberg et al. (2018)
+    <doi:10.1097/BOT.0000000000001063>), the semiquantitative vertebral
+    fracture grades of Genant et al. (1993)
+    <doi:10.1002/jbmr.5650080915>, the AO Spine thoracolumbar
+    classification (Vaccaro et al. (2013)
+    <doi:10.1097/BRS.0b013e3182a8a381>), the Thoracolumbar Injury
+    Classification and Severity Score and the Subaxial Injury
+    Classification, pelvic ring, femoral neck, proximal humerus, tibial
+    plateau, ankle, calcaneus and open fracture classifications, and the
+    radiographic union scores RUST and mRUST. Measures radiograph geometry
+    from landmarks (distal radius parameters, Boehler and Gissane angles,
+    Pauwels angle, tip-apex distance of Baumgaertner et al. (1995)
+    <doi:10.2106/00004623-199507000-00012>, medial clear space) and reads
+    radiographs and detection annotations. Quantifies computed tomography
+    (CT) fractures from masks: bone masks, fragment labelling and
+    descriptors, fracture gap, step-off and gap area, rigid registration
+    to the mirrored contralateral side by the iterative closest point
+    method, vertebral body heights with Genant grades, kyphosis, canal
+    compromise, trabecular attenuation and callus volume with cortical
+    bridging. Reads NIfTI, MetaImage and DICOM in pure R, draws slices and
+    3D surfaces with interactive viewers and catalogues open fracture
+    imaging datasets. Synthetic phantoms with known fractures let every
+    example run without external tools or patient data.
+License: MIT + file LICENSE
+URL: https://github.com/CTTIR/fracimagR, https://cttir.github.io/fracimagR/
+BugReports: https://github.com/CTTIR/fracimagR/issues
+Encoding: UTF-8
+Language: en-GB
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+Imports:
+    cli (>= 3.0),
+    dplyr (>= 1.1),
+    ggplot2 (>= 3.5.0),
+    RANN (>= 2.6.1),
+    readr,
+    rlang (>= 1.0),
+    RNifti (>= 1.5),
+    tibble,
+    viridisLite
+Suggests:
+    htmltools,
+    htmlwidgets,
+    jpeg,
+    jsonlite,
+    knitr,
+    MASS,
+    patchwork,
+    plotly,
+    png,
+    rmarchingcubes,
+    rmarkdown,
+    testthat (>= 3.1.7),
+    withr,
+    xml2
+SystemRequirements: Optional: TotalSegmentator (>= 2.4)
+    <https://github.com/wasserth/TotalSegmentator>, nnU-Net (>= 2)
+    <https://github.com/MIC-DKFZ/nnUNet>, Ultralytics YOLO
+    <https://github.com/ultralytics/ultralytics> (AGPL-3.0, called as a
+    separate program only), dcm2niix
+    <https://github.com/rordenlab/dcm2niix>, Python 3 with pydicom
+    <https://pydicom.github.io>. None is needed for the R functions.
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/Needs/website: CTTIR/themakR
+Config/roxygen2/version: 8.0.0

@@ -1,0 +1,112 @@
+---
+title: "Getting started with fracimagR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with fracimagR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.5, dpi = 96)
+```
+
+```{r setup, message = FALSE}
+library(fracimagR)
+library(ggplot2)
+```
+
+`fracimagR` measures fractures on CT and radiographs for research and
+teaching. Everything runs in R: classifications are vectorised functions,
+radiograph measurements work on landmark tables, and CT measurements work
+on label maps (masks) in NIfTI, MetaImage or DICOM. External segmentation
+programs (TotalSegmentator, nnU-Net, YOLO) can be called as separate
+programs but are never needed.
+
+The package has four layers:
+
+| Layer | Examples |
+|---|---|
+| Classifications | `ao_parse()`, `genant_grade()`, `tl_aosis()`, `young_burgess()`, `garden()`, `schatzker()`, `rust()` |
+| Radiograph geometry | `radial_inclination()`, `volar_tilt()`, `bohler_angle()`, `tip_apex_distance()` |
+| CT measures | `vertebral_heights()`, `canal_compromise()`, `label_fragments()`, `fracture_gap()`, `step_off()`, `fragment_displacement()`, `callus_volume()` |
+| Images and data | `read_image()`, `read_mha()`, `read_dicom_series()`, `read_dicom_seg()`, `read_radiograph()`, `read_annotations()`, `frx_datasets()` |
+
+Rib fractures and chest injuries are covered by the sibling package
+thoraximagR, spinal cord compression by scimagR.
+
+## Synthetic phantoms with known answers
+
+Every CT measure can be checked on a small synthetic phantom shipped with
+the package. `frx_example()` returns the path of an image or its mask,
+`frx_example_truth()` the values the phantom was built with.
+
+```{r}
+frx_example_truth("spine")[1:3, ]
+```
+
+## Classifications
+
+Classifications check their input and return one value per case.
+
+```{r}
+ao_parse(c("31B2.1", "2R3A2.1", "23r-M/2.1"))[, c("code", "bone_name", "segment_name", "type", "group")]
+genant_grade(ha = c(26, 17, 14), hm = c(26, 21, 14), hp = c(26, 25, 14))[
+  , c("reduction_pct", "grade", "morphology")]
+pauwels(c(25, 45, 60))
+garden(complete = c(FALSE, TRUE, TRUE), displacement = c(NA, "none", "full"))
+```
+
+## A vertebral fracture measured on CT
+
+`vertebral_heights()` builds a local frame for each vertebra of a label
+map and measures the anterior, middle and posterior body heights;
+`genant_from_mask()` adds the Genant grade.
+
+```{r spine, fig.height = 5.5}
+mask <- frx_example("spine_wedge", "mask")
+g <- genant_from_mask(mask)
+g[, c("name", "ha_mm", "hm_mm", "hp_mm", "grade", "morphology")]
+plot_vertebral_heights(frx_example("spine_wedge"), mask, heights = g)
+```
+
+## Pelvic fracture fragments
+
+`label_fragments()` separates bone fragments of a CT by threshold and
+connected components; `fragment_displacement()` registers a fragment to its
+mirrored counterpart.
+
+```{r pelvis, fig.height = 4.5}
+ct <- frx_example("pelvis_apc")
+fr <- label_fragments(ct, opening_mm = 0)
+attr(fr, "fragments")
+mesh <- bone_mesh(frx_example("pelvis_apc", "mask"),
+                  labels = frx_labels("pengwin2024"))
+plot_mesh_3d(mesh, azimuth = 90, elevation = 15, legend = FALSE,
+             title = "Pelvic ring phantom, anterior view")
+```
+
+## Radiograph geometry
+
+Radiograph measures take landmark tables (pixel coordinates), for example
+exported from an annotation tool or 3D Slicer.
+
+```{r radius, fig.height = 5}
+pa <- read_landmarks(frx_example("radius_pa"))
+radial_inclination(pa, pixel_spacing = 0.1)
+plot_radiograph_landmarks(pa, pixel_spacing = 0.1) +
+  ggtitle("Distal radius landmarks")
+```
+
+## Where to go next
+
+- `vignette("classifications")`: all classification encoders.
+- `vignette("spine-genant")`: vertebral heights, Genant grades, kyphosis and
+  canal compromise.
+- `vignette("pelvic-fragments")`: fragments, gaps, step-offs and
+  displacement.
+- `vignette("radiograph-geometry")`: distal radius, calcaneus, hip and
+  ankle.
+- `vignette("healing")`: callus volume and cortical bridging.
+- `frx_datasets()`: open datasets with their licences.

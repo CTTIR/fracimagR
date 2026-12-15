@@ -1,0 +1,13 @@
+"set","measure","value","unit","note","pixel_spacing_mm"
+"radius_pa","radial_inclination",23,"deg","",0.1
+"radius_pa","radial_height",11,"mm","",0.1
+"radius_pa","ulnar_variance",1,"mm","ulna plus",0.1
+"radius_lateral","volar_tilt",-15,"deg","dorsal tilt",0.1
+"calcaneus_lateral","bohler_angle",30,"deg","",0.1
+"calcaneus_lateral","gissane_angle",120,"deg","angle at the apex between the two cortical struts",0.1
+"hip_ap","pauwels_angle_horizontal",63,"deg","",0.1
+"hip_ap","pauwels_angle_shaft_perpendicular",55,"deg","",0.1
+"hip_ap","garden_alignment_index",160,"deg","",0.1
+"hip_tad","tip_apex_distance",22,"mm","true screw diameter 10.5 mm; AP 12 mm, lateral 10 mm",NA
+"ankle_mortise","medial_clear_space",3,"mm","",0.1
+"ankle_mortise","tibiofibular_clear_space",4,"mm","",0.1

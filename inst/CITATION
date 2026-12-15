@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "fracimagR: Fracture Imaging: Classifications, Radiograph Geometry and CT Fracture Measures",
+  author = person("R.", "Heller"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/CTTIR/fracimagR"
+)

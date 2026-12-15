@@ -1,0 +1,147 @@
+---
+title: "Vertebral fractures: heights, Genant grades and the spinal canal"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Vertebral fractures: heights, Genant grades and the spinal canal}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 5, dpi = 96)
+```
+
+```{r setup, message = FALSE}
+library(fracimagR)
+library(ggplot2)
+```
+
+The Genant semiquantitative method grades a vertebral fracture by the loss
+of vertebral body height: grade 1 (mild) for 20-25 %, grade 2 (moderate)
+for 25-40 % and grade 3 (severe) for more than 40 %, and names its shape
+(wedge, biconcave, crush) by the height that is reduced most (Genant et al.
+1993). On CT the three heights can be measured from a vertebra label map
+such as those of the VerSe datasets (labels 1-25 and 28, see
+`frx_labels("verse")`) or of TotalSegmentator (`totalseg_bones()`).
+
+## Four phantom fractures
+
+The package ships a lumbar segment L1-L3 in which L2 is fractured in four
+ways. The phantom was built with known heights.
+
+```{r}
+truth <- frx_example_truth("spine")
+truth[truth$level == "L2", c("phantom", "ha_mm", "hm_mm", "hp_mm", "canal_area_mm2")]
+```
+
+## Measuring the heights
+
+`vertebral_heights()` finds, for each vertebra, a local frame: the
+cranio-caudal axis through the centroids of the neighbouring vertebral
+bodies and the antero-posterior axis towards the body. In a band around
+the mid-sagittal plane it measures the body height at 10 % (anterior,
+Ha), 50 % (middle, Hm) and 90 % (posterior, Hp) of the body depth. The
+posterior elements are recognised and left out.
+
+```{r}
+phantoms <- c("spine_wedge", "spine_biconcave", "spine_crush", "spine_burst")
+h <- do.call(rbind, lapply(phantoms, function(p) {
+  x <- vertebral_heights(frx_example(p, "mask"))
+  cbind(phantom = p, x[x$name == "L2", c("ha_mm", "hm_mm", "hp_mm")])
+}))
+h
+```
+
+The measured heights agree with the truth to within a voxel (1 mm).
+
+```{r wedge, fig.height = 6}
+m <- frx_example("spine_wedge", "mask")
+plot_vertebral_heights(frx_example("spine_wedge"), m,
+                       heights = genant_from_mask(m))
+```
+
+## Genant grades
+
+The reduction can be taken relative to the posterior height of the same
+vertebra (`ref = "posterior"`, the usual choice for wedge and biconcave
+fractures) or to the mean heights of the adjacent vertebrae
+(`ref = "adjacent_mean"`), which also detects a uniform crush;
+`ref = "both"` takes the larger of the two reductions. On the reference
+masks of the VerSe'19 test split, `ref = "both"` with the default limits
+agreed best with the readers' grades (quadratically weighted kappa 0.81; see the
+open-data validation article). The reference is an argument because
+studies differ in this choice; report it.
+
+```{r}
+grades <- do.call(rbind, lapply(phantoms, function(p) {
+  x <- genant_from_mask(frx_example(p, "mask"), ref = "both")
+  x$name <- paste(sub("spine_", "", p), x$name)
+  x$label <- NULL
+  x
+}))
+grades[grepl("L2", grades$name), c("name", "reduction_pct", "grade", "morphology")]
+```
+
+```{r genant-chart, fig.height = 5}
+plot_genant_chart(grades)
+```
+
+With the posterior reference the uniform crush keeps all three heights
+equal and is graded 0; only the comparison with the neighbours shows it:
+
+```{r}
+genant_from_mask(frx_example("spine_crush", "mask"))[, c("name", "grade")]
+```
+
+The grade boundaries can be changed (`thresholds`) and the handling of
+values exactly at a boundary chosen (`boundary`). `genant_grade()` takes
+heights measured elsewhere, for example by a reader on a sagittal
+reformat.
+
+## Kyphosis and canal compromise
+
+`kyphosis_angle()` fits planes to the superior and inferior endplates and
+returns the angle between them; with `upper` and `lower` set to different
+vertebrae it gives a segmental angle. `canal_compromise()` compares the
+smallest cross-section of the spinal canal at the injured level with the
+canal at the neighbouring levels (Keynan et al. 2006).
+
+```{r}
+kyphosis_angle(frx_example("spine_wedge", "mask"), 21)[, c("upper", "lower", "angle_deg")]
+canal_compromise(frx_example("spine_burst", "mask"), 21)
+```
+
+```{r burst, fig.height = 5.5}
+burst <- frx_example("spine_burst")
+bm <- frx_example("spine_burst", "mask")
+plot_slice(burst, bm, labels = frx_labels("verse"), plane = "axial",
+           slice = 57, window = "bone")
+```
+
+The retropulsed fragment fills a quarter of the canal at L2 (truth
+`r round(frx_example_truth("measures")$value[4], 1)` %).
+
+## Opportunistic bone density
+
+Trabecular attenuation of L1 on CT is used as an opportunistic screen for
+low bone density, with 160 HU and 110 HU often quoted as thresholds
+(Pickhardt et al. 2013). `l1_trabecular_hu()` reads an eroded core of the
+vertebral body:
+
+```{r}
+l1_trabecular_hu(frx_example("spine_wedge"), m)
+```
+
+## References
+
+- Genant HK, Wu CY, van Kuijk C, Nevitt MC (1993). Vertebral fracture
+  assessment using a semiquantitative technique. *J Bone Miner Res*
+  8:1137-1148. doi:10.1002/jbmr.5650080915
+- Keynan O, Fisher CG, Vaccaro A, et al. (2006). Radiographic measurement
+  parameters in thoracolumbar fractures. *Spine* 31:E156-E165.
+  doi:10.1097/01.brs.0000201261.94907.0d
+- Pickhardt PJ, Pooler BD, Lauder T, et al. (2013). Opportunistic
+  screening for osteoporosis using abdominal computed tomography scans
+  obtained for other indications. *Ann Intern Med* 158:588-595.
+  doi:10.7326/0003-4819-158-8-201304160-00003

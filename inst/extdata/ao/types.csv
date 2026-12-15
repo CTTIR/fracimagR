@@ -1,0 +1,10 @@
+class,type,meaning
+end,A,extra-articular
+end,B,partial articular
+end,C,complete articular
+diaphysis,A,simple
+diaphysis,B,wedge
+diaphysis,C,multifragmentary
+pelvic_ring,A,posterior arch intact
+pelvic_ring,B,incomplete disruption of the posterior arch
+pelvic_ring,C,complete disruption of the posterior arch

@@ -1,0 +1,4 @@
+"reference","score","kappa_fit","t1","t2","t3"
+"posterior","red_post",0.62955373859698,18,20,24
+"adjacent_mean","red_adj",0.643216154123767,16,19,25
+"larger of both","red_max",0.746083374366301,18,24,31

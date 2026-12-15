@@ -1,0 +1,13 @@
+phantom,level,label,ha_mm,hm_mm,hp_mm,canal_area_mm2,trabecular_hu,wedge_angle_deg
+spine_wedge,L3,22,26,26,26,276,140,0
+spine_wedge,L2,21,17,21,25,276,140,17.354024636261325
+spine_wedge,L1,20,26,26,26,276,140,0
+spine_biconcave,L3,22,26,26,26,276,140,0
+spine_biconcave,L2,21,26,20,26,276,140,0
+spine_biconcave,L1,20,26,26,26,276,140,0
+spine_crush,L3,22,26,26,26,276,140,0
+spine_crush,L2,21,14,14,14,276,140,0
+spine_crush,L1,20,26,26,26,276,140,0
+spine_burst,L3,22,26,26,26,276,140,0
+spine_burst,L2,21,20,20,20,208,140,0
+spine_burst,L1,20,26,26,26,276,140,0

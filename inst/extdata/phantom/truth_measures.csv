@@ -1,0 +1,21 @@
+phantom,measure,value,unit,note
+spine_wedge,canal_compromise_pct,0,%,L2 minimum canal area vs mean of L1 and L3 (voxel counts)
+spine_biconcave,canal_compromise_pct,0,%,L2 minimum canal area vs mean of L1 and L3 (voxel counts)
+spine_crush,canal_compromise_pct,0,%,L2 minimum canal area vs mean of L1 and L3 (voxel counts)
+spine_burst,canal_compromise_pct,24.63768115942029,%,L2 minimum canal area vs mean of L1 and L3 (voxel counts)
+pelvis_apc,right_hip_rotation,12,degree,external rotation about a vertical axis through the posterior hinge
+pelvis_apc,right_hip_centroid_shift,15.070379108867868,mm,centroid of the intact right hemipelvis moved by the transform
+pelvis_apc,symphysis_diastasis,35.091115769851854,mm,distance between the medial ends of the pubic tube axes (6 mm normal)
+pelvis_apc,fragment_count,4,count,"sacrum, left hip, left pubic fragment, right hip"
+femoral_neck,pauwels_angle,55,degree,coronal trace of the fracture plane vs the horizontal (shaft vertical)
+femoral_neck,fracture_gap,3,mm,distraction perpendicular to the plane
+femoral_neck,shear_displacement,4,mm,displacement along the fracture line
+femoral_neck,head_translation,5,mm,length of the displacement vector
+articular,gap_1_2,2,mm,gap between fragments 1 and 2
+articular,step_off_1_3,3,mm,depression of fragment 3 below fragment 1
+articular,gap_area,80,mm2,articular gap 2 mm wide over 40 mm (planar projection)
+shaft_callus,callus_volume,10.32,mL,callus voxels; analytic value pi * (17^2 - 12^2) * 30 * 3/4 mm^3
+shaft_callus,callus_hu,450,HU,mean HU of the callus
+shaft_callus,bridged_quadrants,3,count,of 4; posterior quadrant open
+shaft_callus,bridged_fraction,0.75,fraction,4 sectors
+shaft_callus,fracture_level,60,mm,world z of the fracture plane
