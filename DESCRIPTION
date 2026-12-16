@@ -1,9 +1,15 @@
 Package: fracimagR
 Title: Fracture Imaging: Classifications, Radiograph Geometry and CT Fracture Measures
 Version: 0.1.0
-Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
-                   email = "raban.heller@uni-ulm.de",
-      comment = c(affiliation = "Ulm University"))
+Authors@R: c(
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"), comment = c(affiliation = "Ulm University")),
+    person("Andreas", "Bauer", role = "aut"),
+    person("Hans-Joachim", "Riesner", role = "aut"),
+    person("Michael", "Grunert", role = "aut"),
+    person("Gerhard", "Achatz", role = "aut"),
+    person("Bahram", "Biglari", role = "aut"),
+    person("Alexander", "Younsi", role = "aut")
+  )
 Description: Building blocks for fracture imaging in trauma research and
     teaching. Encodes fracture classifications as vectorised functions:
     a parser for the AO/OTA Fracture and Dislocation Classification
