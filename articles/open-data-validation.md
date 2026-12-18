@@ -1,9 +1,9 @@
 # Validation on phantoms and open data
 
-This article reports how the measurements of `fracimagR` perform on the
-synthetic phantoms shipped with the package and on open fracture
-datasets. The scripts are in the `validation/` folder of the source
-repository; each reads its data from an environment variable (for
+The performance of the measurements obtained with `fracimagR` is
+assessed using the synthetic phantoms supplied with the package and open
+fracture datasets. The scripts are in the `validation/` folder of the
+source repository; each reads its data from an environment variable (for
 example `FRX_PENGWIN_DIR`) and skips when the variable is unset. Only
 numbers are reported: no images or derived data of the datasets are
 shared here, and datasets with non-commercial or ShareAlike licences are

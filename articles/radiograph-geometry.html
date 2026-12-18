@@ -99,12 +99,13 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/fracimagR" class="external-link">fracimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>Many fracture measurements on plain radiographs are pure geometry: a
-few points placed by a reader, a shaft axis, a perpendicular and an
-angle. <code>fracimagR</code> measures them from landmark tables, so the
-same code serves teaching, reader studies and the checking of automatic
-landmark detectors. This vignette uses synthetic landmark sets with
-known answers that ship with the package (0.1 mm per pixel).</p>
+<p>Many fracture measurements on plain radiographs are based on simple
+geometric relationships between a few points placed by the reader, a
+shaft axis, a perpendicular and an angle. <code>fracimagR</code>
+measures them from landmark tables, so the same code serves teaching,
+reader studies and the checking of automatic landmark detectors. This
+vignette uses synthetic landmark sets with known answers that ship with
+the package (0.1 mm per pixel).</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ph</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/read_landmarks.html">read_landmarks</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"phantom"</span>, <span class="va">f</span>, package <span class="op">=</span> <span class="st">"fracimagR"</span><span class="op">)</span><span class="op">)</span></span>
@@ -172,9 +173,9 @@ a flipped image or a rotated forearm give the same numbers.</p>
 <span><span class="fu"><a href="../reference/radial_inclination.html">volar_tilt</a></span><span class="op">(</span><span class="va">lat</span>, pixel_spacing <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -15</span></span></code></pre></div>
 <p>The figures draw the shaft axis (blue), the perpendiculars that
-define each measure (green) and the measured lines (orange). Here the
-landmarks sit on a simple synthetic radiograph built from the same
-geometry.</p>
+define each measure (green) and the measured lines (orange). The
+landmarks are placed on a simple synthetic radiograph constructed from
+the same geometry.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_radiograph_landmarks.html">plot_radiograph_landmarks</a></span><span class="op">(</span><span class="va">pa</span>, image <span class="op">=</span> <span class="va">img_pa</span>, pixel_spacing <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Distal radius, posteroanterior view"</span><span class="op">)</span></span></code></pre></div>
@@ -216,9 +217,8 @@ factors of Lafontaine et al.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> intra_articular            <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> ulnar_fracture             <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> age_gt_60                  TRUE</span></span></code></pre></div>
-<p>A reference chart shows at a glance which parameters lie outside
-their range, here before and after a simulated reduction that restores 8
-degrees of volar tilt.</p>
+<p>The chart identifies parameters outside the reference range before
+and after a simulated reduction restoring 8 degrees of volar tilt.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reduced</span> <span class="op">&lt;-</span> <span class="va">lat</span></span>
 <span><span class="va">i</span> <span class="op">&lt;-</span> <span class="va">reduced</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"dorsal_rim"</span></span>

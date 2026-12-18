@@ -6,14 +6,14 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-Fracture research codes the same injury in many ways: AO/OTA codes in
-registries, Genant grades for vertebral fractures, scores such as TLICS
-for treatment studies. In `fracimagR` each classification is a
-vectorised function that checks its input, refuses impossible values and
-cites its source in the help page. Where a definition leaves room (a
-reference height, a boundary, a threshold quoted differently by
-different authors) the choice is an argument with a documented default,
-so it can be reported with the results.
+In fracture research, the same injury may be classified according to
+several systems: AO/OTA codes in registries, Genant grades for vertebral
+fractures, scores such as TLICS for treatment studies. In `fracimagR`
+each classification is a vectorised function that checks its input,
+refuses impossible values and cites its source in the help page. Where a
+definition leaves room (a reference height, a boundary, a threshold
+quoted differently by different authors) the choice is an argument with
+a documented default, so it can be reported with the results.
 
 The functions are for research and teaching. They encode definitions;
 they do not make treatment decisions.
@@ -109,10 +109,10 @@ compendium. Segments with their own type definitions are parsed, and the
 ## Vertebral fractures: Genant grades
 
 [`genant_grade()`](https://cttir.github.io/fracimagR/reference/genant_grade.md)
-turns the anterior, middle and posterior heights of a vertebral body
-into a height reduction, a grade and a morphology type. The chart shows
-the grade for every combination of the ratios Ha/Hp and Hm/Hp with the
-posterior height as reference (the VerSe limits 20, 25 and 40 %).
+determines the reduction in height, grade and morphology type from the
+anterior, middle and posterior heights of a vertebral body. The chart
+shows the grade for every combination of the ratios Ha/Hp and Hm/Hp with
+the posterior height as reference (the VerSe limits 20, 25 and 40 %).
 
 ``` r
 
@@ -241,8 +241,8 @@ aospine_tl(c("A1", "A4", "B2"), neurology = c("N0", "N3", "NX"),
 #> # ℹ 4 more variables: m1 <lgl>, m2 <lgl>, tl_aosis <int>, suggestion <chr>
 ```
 
-TLICS and SLIC follow the same pattern: points per component, a total
-and the suggestion bands of the original papers.
+For both TLICS and SLIC, the individual component scores, the total and
+the suggestion bands of the original papers are reported.
 
 ``` r
 

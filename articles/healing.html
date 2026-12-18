@@ -99,13 +99,13 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/fracimagR" class="external-link">fracimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>Union of a long-bone fracture is judged on radiographs by bridging
-callus across the cortices, summarised by the RUST and modified RUST
-scores (<code><a href="../reference/rust.html">rust()</a></code>, <code><a href="../reference/rust.html">mrust()</a></code>). CT shows the callus
-in 3D and allows it to be measured. No open dataset of serial healing
-CTs exists, so this vignette uses the shaft phantom: a tubular diaphysis
-with a 3 mm transverse gap and callus around three of its four quadrants
-(the posterior quadrant is open).</p>
+<p>Radiographic assessment of long-bone fracture union is based on
+bridging callus across the cortices, as summarised by the RUST and
+modified RUST scores (<code><a href="../reference/rust.html">rust()</a></code>, <code><a href="../reference/rust.html">mrust()</a></code>). CT
+shows the callus in 3D and allows it to be measured. No open dataset of
+serial healing CTs exists, so this vignette uses the shaft phantom: a
+tubular diaphysis with a 3 mm transverse gap and callus around three of
+its four quadrants (the posterior quadrant is open).</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ct</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/frx_example.html">frx_example</a></span><span class="op">(</span><span class="st">"shaft_callus"</span><span class="op">)</span></span>
 <span><span class="va">tr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/frx_example.html">frx_example_truth</a></span><span class="op">(</span><span class="st">"measures"</span><span class="op">)</span></span>
@@ -123,7 +123,7 @@ with a 3 mm transverse gap and callus around three of its four quadrants
 </h2>
 <p><code><a href="../reference/callus_volume.html">callus_volume()</a></code> finds the bone axis from the dense
 cortex, places the fracture where the cortex is thinnest along that axis
-(or takes a point you give), and counts voxels in the callus attenuation
+(or uses a specified point), and counts voxels in the callus attenuation
 range (default 150-800 HU) within 10 mm of the cortex and within 25 mm
 of the fracture plane. The thresholds are not standardised; report them
 with the results.</p>

@@ -100,11 +100,12 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/fracimagR" class="external-link">fracimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
 <p><code>fracimagR</code> measures fractures on CT and radiographs for
-research and teaching. Everything runs in R: classifications are
-vectorised functions, radiograph measurements work on landmark tables,
-and CT measurements work on label maps (masks) in NIfTI, MetaImage or
-DICOM. External segmentation programs (TotalSegmentator, nnU-Net, YOLO)
-can be called as separate programs but are never needed.</p>
+research and teaching. All measurements are performed in R.
+Classifications are implemented as vectorised functions. Radiographic
+measurements are based on landmark tables and CT measurements on label
+maps (masks) in NIfTI, MetaImage or DICOM. External segmentation
+programs (TotalSegmentator, nnU-Net, YOLO) can be called as separate
+programs but are never needed.</p>
 <p>The package has four layers:</p>
 <table class="table">
 <colgroup>
@@ -243,8 +244,9 @@ registers a fragment to its mirrored counterpart.</p>
 <div class="section level2">
 <h2 id="radiograph-geometry">Radiograph geometry<a class="anchor" aria-label="anchor" href="#radiograph-geometry"></a>
 </h2>
-<p>Radiograph measures take landmark tables (pixel coordinates), for
-example exported from an annotation tool or 3D Slicer.</p>
+<p>For radiographic measurements, landmarks are supplied as tables of
+pixel coordinates, for example after export from an annotation tool or
+3D Slicer.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_landmarks.html">read_landmarks</a></span><span class="op">(</span><span class="fu"><a href="../reference/frx_example.html">frx_example</a></span><span class="op">(</span><span class="st">"radius_pa"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/radial_inclination.html">radial_inclination</a></span><span class="op">(</span><span class="va">pa</span>, pixel_spacing <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>

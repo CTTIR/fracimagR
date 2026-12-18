@@ -7,11 +7,11 @@ library(ggplot2)
 ```
 
 `fracimagR` measures fractures on CT and radiographs for research and
-teaching. Everything runs in R: classifications are vectorised
-functions, radiograph measurements work on landmark tables, and CT
-measurements work on label maps (masks) in NIfTI, MetaImage or DICOM.
-External segmentation programs (TotalSegmentator, nnU-Net, YOLO) can be
-called as separate programs but are never needed.
+teaching. All measurements are performed in R. Classifications are
+implemented as vectorised functions. Radiographic measurements are based
+on landmark tables and CT measurements on label maps (masks) in NIfTI,
+MetaImage or DICOM. External segmentation programs (TotalSegmentator,
+nnU-Net, YOLO) can be called as separate programs but are never needed.
 
 The package has four layers:
 
@@ -128,8 +128,9 @@ plot_mesh_3d(mesh, azimuth = 90, elevation = 15, legend = FALSE,
 
 ## Radiograph geometry
 
-Radiograph measures take landmark tables (pixel coordinates), for
-example exported from an annotation tool or 3D Slicer.
+For radiographic measurements, landmarks are supplied as tables of pixel
+coordinates, for example after export from an annotation tool or 3D
+Slicer.
 
 ``` r
 

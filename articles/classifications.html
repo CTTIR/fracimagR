@@ -99,14 +99,15 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/fracimagR" class="external-link">fracimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>Fracture research codes the same injury in many ways: AO/OTA codes in
-registries, Genant grades for vertebral fractures, scores such as TLICS
-for treatment studies. In <code>fracimagR</code> each classification is
-a vectorised function that checks its input, refuses impossible values
-and cites its source in the help page. Where a definition leaves room (a
-reference height, a boundary, a threshold quoted differently by
-different authors) the choice is an argument with a documented default,
-so it can be reported with the results.</p>
+<p>In fracture research, the same injury may be classified according to
+several systems: AO/OTA codes in registries, Genant grades for vertebral
+fractures, scores such as TLICS for treatment studies. In
+<code>fracimagR</code> each classification is a vectorised function that
+checks its input, refuses impossible values and cites its source in the
+help page. Where a definition leaves room (a reference height, a
+boundary, a threshold quoted differently by different authors) the
+choice is an argument with a documented default, so it can be reported
+with the results.</p>
 <p>The functions are for research and teaching. They encode definitions;
 they do not make treatment decisions.</p>
 <div class="section level2">
@@ -184,9 +185,9 @@ tabulated.</p>
 <div class="section level2">
 <h2 id="vertebral-fractures-genant-grades">Vertebral fractures: Genant grades<a class="anchor" aria-label="anchor" href="#vertebral-fractures-genant-grades"></a>
 </h2>
-<p><code><a href="../reference/genant_grade.html">genant_grade()</a></code> turns the anterior, middle and posterior
-heights of a vertebral body into a height reduction, a grade and a
-morphology type. The chart shows the grade for every combination of the
+<p><code><a href="../reference/genant_grade.html">genant_grade()</a></code> determines the reduction in height, grade
+and morphology type from the anterior, middle and posterior heights of a
+vertebral body. The chart shows the grade for every combination of the
 ratios Ha/Hp and Hm/Hp with the posterior height as reference (the VerSe
 limits 20, 25 and 40 %).</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -289,8 +290,8 @@ and neurology combination without modifiers:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> A4 N3  A     A4         complete burst         N3        incomplete cord or c…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> B2 NX… B     B2         posterior tension ban… NX        not examinable       </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 4 more variables: m1 &lt;lgl&gt;, m2 &lt;lgl&gt;, tl_aosis &lt;int&gt;, suggestion &lt;chr&gt;</span></span></span></code></pre></div>
-<p>TLICS and SLIC follow the same pattern: points per component, a total
-and the suggestion bands of the original papers.</p>
+<p>For both TLICS and SLIC, the individual component scores, the total
+and the suggestion bands of the original papers are reported.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/tlics.html">tlics</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"compression"</span>, <span class="st">"burst"</span>, <span class="st">"distraction"</span><span class="op">)</span>,</span>
 <span>      plc <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"intact"</span>, <span class="st">"indeterminate"</span>, <span class="st">"injured"</span><span class="op">)</span>,</span>

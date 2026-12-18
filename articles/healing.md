@@ -6,8 +6,8 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-Union of a long-bone fracture is judged on radiographs by bridging
-callus across the cortices, summarised by the RUST and modified RUST
+Radiographic assessment of long-bone fracture union is based on bridging
+callus across the cortices, as summarised by the RUST and modified RUST
 scores ([`rust()`](https://cttir.github.io/fracimagR/reference/rust.md),
 [`mrust()`](https://cttir.github.io/fracimagR/reference/rust.md)). CT
 shows the callus in 3D and allows it to be measured. No open dataset of
@@ -34,7 +34,7 @@ tr[tr$phantom == "shaft_callus", c("measure", "value", "unit")]
 
 [`callus_volume()`](https://cttir.github.io/fracimagR/reference/callus_volume.md)
 finds the bone axis from the dense cortex, places the fracture where the
-cortex is thinnest along that axis (or takes a point you give), and
+cortex is thinnest along that axis (or uses a specified point), and
 counts voxels in the callus attenuation range (default 150-800 HU)
 within 10 mm of the cortex and within 25 mm of the fracture plane. The
 thresholds are not standardised; report them with the results.

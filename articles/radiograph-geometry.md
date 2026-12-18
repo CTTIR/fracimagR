@@ -6,12 +6,13 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-Many fracture measurements on plain radiographs are pure geometry: a few
-points placed by a reader, a shaft axis, a perpendicular and an angle.
-`fracimagR` measures them from landmark tables, so the same code serves
-teaching, reader studies and the checking of automatic landmark
-detectors. This vignette uses synthetic landmark sets with known answers
-that ship with the package (0.1 mm per pixel).
+Many fracture measurements on plain radiographs are based on simple
+geometric relationships between a few points placed by the reader, a
+shaft axis, a perpendicular and an angle. `fracimagR` measures them from
+landmark tables, so the same code serves teaching, reader studies and
+the checking of automatic landmark detectors. This vignette uses
+synthetic landmark sets with known answers that ship with the package
+(0.1 mm per pixel).
 
 ``` r
 
@@ -89,8 +90,9 @@ volar_tilt(lat, pixel_spacing = 0.1)
 ```
 
 The figures draw the shaft axis (blue), the perpendiculars that define
-each measure (green) and the measured lines (orange). Here the landmarks
-sit on a simple synthetic radiograph built from the same geometry.
+each measure (green) and the measured lines (orange). The landmarks are
+placed on a simple synthetic radiograph constructed from the same
+geometry.
 
 ``` r
 
@@ -146,9 +148,8 @@ attr(panel, "lafontaine")
 #> 5 age_gt_60                  TRUE
 ```
 
-A reference chart shows at a glance which parameters lie outside their
-range, here before and after a simulated reduction that restores 8
-degrees of volar tilt.
+The chart identifies parameters outside the reference range before and
+after a simulated reduction restoring 8 degrees of volar tilt.
 
 ``` r
 

@@ -6,13 +6,13 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-The Genant semiquantitative method grades a vertebral fracture by the
-loss of vertebral body height: grade 1 (mild) for 20-25 %, grade 2
-(moderate) for 25-40 % and grade 3 (severe) for more than 40 %, and
-names its shape (wedge, biconcave, crush) by the height that is reduced
-most (Genant et al. 1993). On CT the three heights can be measured from
-a vertebra label map such as those of the VerSe datasets (labels 1-25
-and 28, see `frx_labels("verse")`) or of TotalSegmentator
+In the semiquantitative method of Genant, vertebral fractures are graded
+according to the loss of vertebral body height: grade 1 (mild) for 20-25
+%, grade 2 (moderate) for 25-40 % and grade 3 (severe) for more than 40
+%, and names its shape (wedge, biconcave, crush) by the height that is
+reduced most (Genant et al. 1993). On CT the three heights can be
+measured from a vertebra label map such as those of the VerSe datasets
+(labels 1-25 and 28, see `frx_labels("verse")`) or of TotalSegmentator
 ([`totalseg_bones()`](https://cttir.github.io/fracimagR/reference/totalseg_bones.md)).
 
 ## Four phantom fractures
@@ -130,8 +130,8 @@ reformat.
 
 [`kyphosis_angle()`](https://cttir.github.io/fracimagR/reference/kyphosis_angle.md)
 fits planes to the superior and inferior endplates and returns the angle
-between them; with `upper` and `lower` set to different vertebrae it
-gives a segmental angle.
+between them. If `upper` and `lower` refer to different vertebrae, the
+result is a segmental angle.
 [`canal_compromise()`](https://cttir.github.io/fracimagR/reference/canal_compromise.md)
 compares the smallest cross-section of the spinal canal at the injured
 level with the canal at the neighbouring levels (Keynan et al. 2006).

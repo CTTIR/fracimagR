@@ -6,10 +6,10 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-Displacement of fracture fragments drives treatment decisions, yet it is
-usually measured as a few distances on chosen 2D slices. With fragment
-label maps (drawn by a reader, predicted by a model such as one trained
-on PENGWIN, or separated by
+Although displacement of fracture fragments guides treatment decisions,
+its assessment is usually confined to a few distances measured on
+selected 2D slices. With fragment label maps (drawn by a reader,
+predicted by a model such as one trained on PENGWIN, or separated by
 [`label_fragments()`](https://cttir.github.io/fracimagR/reference/label_fragments.md))
 the same quantities can be measured in 3D and reproducibly.
 
@@ -71,9 +71,9 @@ links it to the CT slices.
 
 For a unilateral injury the intact side is the best template.
 [`fragment_displacement()`](https://cttir.github.io/fracimagR/reference/fragment_displacement.md)
-mirrors the intact hemipelvis across the mid-sagittal plane (here fitted
-to the sacrum), registers the injured hemipelvis onto it with a trimmed
-rigid ICP
+mirrors the intact hemipelvis across the mid-sagittal plane (fitted to
+the sacrum in this example), registers the injured hemipelvis onto it
+with a trimmed rigid ICP
 ([`register_rigid_icp()`](https://cttir.github.io/fracimagR/reference/register_rigid_icp.md)),
 and reports the rotation and translation needed to reduce it:
 

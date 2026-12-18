@@ -99,11 +99,12 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/fracimagR" class="external-link">fracimagR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
-<p>Displacement of fracture fragments drives treatment decisions, yet it
-is usually measured as a few distances on chosen 2D slices. With
-fragment label maps (drawn by a reader, predicted by a model such as one
-trained on PENGWIN, or separated by <code><a href="../reference/label_fragments.html">label_fragments()</a></code>) the
-same quantities can be measured in 3D and reproducibly.</p>
+<p>Although displacement of fracture fragments guides treatment
+decisions, its assessment is usually confined to a few distances
+measured on selected 2D slices. With fragment label maps (drawn by a
+reader, predicted by a model such as one trained on PENGWIN, or
+separated by <code><a href="../reference/label_fragments.html">label_fragments()</a></code>) the same quantities can be
+measured in 3D and reproducibly.</p>
 <div class="section level2">
 <h2 id="labelling-fragments">Labelling fragments<a class="anchor" aria-label="anchor" href="#labelling-fragments"></a>
 </h2>
@@ -155,8 +156,8 @@ gives the same scene as an interactive, rotatable widget, and
 </h2>
 <p>For a unilateral injury the intact side is the best template.
 <code><a href="../reference/fragment_displacement.html">fragment_displacement()</a></code> mirrors the intact hemipelvis
-across the mid-sagittal plane (here fitted to the sacrum), registers the
-injured hemipelvis onto it with a trimmed rigid ICP
+across the mid-sagittal plane (fitted to the sacrum in this example),
+registers the injured hemipelvis onto it with a trimmed rigid ICP
 (<code><a href="../reference/register_rigid_icp.html">register_rigid_icp()</a></code>), and reports the rotation and
 translation needed to reduce it:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
