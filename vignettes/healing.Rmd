@@ -17,12 +17,12 @@ library(fracimagR)
 library(ggplot2)
 ```
 
-Union of a long-bone fracture is judged on radiographs by bridging callus
-across the cortices, summarised by the RUST and modified RUST scores
-(`rust()`, `mrust()`). CT shows the callus in 3D and allows it to be
-measured. No open dataset of serial healing CTs exists, so this vignette
-uses the shaft phantom: a tubular diaphysis with a 3 mm transverse gap and
-callus around three of its four quadrants (the posterior quadrant is open).
+Radiographic assessment of long-bone fracture union is based on bridging
+callus across the cortices, as summarised by the RUST and modified RUST scores
+(`rust()`, `mrust()`). CT shows the callus in 3D and allows it to be measured.
+No open dataset of serial healing CTs exists, so this vignette uses the shaft
+phantom: a tubular diaphysis with a 3 mm transverse gap and callus around
+three of its four quadrants (the posterior quadrant is open).
 
 ```{r}
 ct <- frx_example("shaft_callus")
@@ -33,9 +33,9 @@ tr[tr$phantom == "shaft_callus", c("measure", "value", "unit")]
 ## Callus volume and density
 
 `callus_volume()` finds the bone axis from the dense cortex, places the
-fracture where the cortex is thinnest along that axis (or takes a point you
-give), and counts voxels in the callus attenuation range (default 150-800
-HU) within 10 mm of the cortex and within 25 mm of the fracture plane. The
+fracture where the cortex is thinnest along that axis (or uses a specified
+point), and counts voxels in the callus attenuation range (default 150-800 HU)
+within 10 mm of the cortex and within 25 mm of the fracture plane. The
 thresholds are not standardised; report them with the results.
 
 ```{r}
