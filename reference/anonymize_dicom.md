@@ -132,7 +132,7 @@ file.copy(system.file("extdata", "dicom", package = "fracimagR"), work,
 mapping <- file.path(tempdir(), "secure", "id_mapping.csv")
 anonymize_dicom(file.path(work, "dicom"), mapping)
 #> ! This will modify DICOM files in-place. Ensure you have a backup!
-#> ✔ DICOM anonymisation complete. Mapping: /tmp/RtmpF4mQjA/secure/id_mapping.csv
+#> ✔ DICOM anonymisation complete. Mapping: /tmp/RtmpvCbLI7/secure/id_mapping.csv
 utils::read.csv(mapping)
 #>   original_id anon_id
 #> 1      FRX001  FRX001
