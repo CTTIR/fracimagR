@@ -1,5 +1,8 @@
 # Validation on phantoms and open data
 
+The Zenodo DOI `10.5281/zenodo.25522724` is reserved for `fracimagR` and
+will resolve after publication.
+
 The performance of the measurements obtained with `fracimagR` is
 assessed using the synthetic phantoms supplied with the package and open
 fracture datasets. The scripts are in the `validation/` folder of the

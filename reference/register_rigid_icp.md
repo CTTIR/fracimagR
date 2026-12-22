@@ -76,5 +76,5 @@ rot <- matrix(c(cos(a), sin(a), 0, -sin(a), cos(a), 0, 0, 0, 1), 3)
 moving <- t(rot %*% t(fixed)) + matrix(c(4, -2, 1), 100, 3, byrow = TRUE)
 fit <- register_rigid_icp(moving, fixed, trim = 1)
 fit$rmse_mm
-#> [1] 2.33515e-14
+#> [1] 2.435532e-14
 ```

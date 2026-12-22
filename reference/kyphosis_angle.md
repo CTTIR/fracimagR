@@ -69,12 +69,12 @@ kyphosis_angle(m, upper = 21, lower = 21)   # wedge angle of L2
 #> # A tibble: 1 × 7
 #>   upper lower angle_deg superior_slope_deg inferior_slope_deg superior_rms_mm
 #>   <int> <int>     <dbl>              <dbl>              <dbl>           <dbl>
-#> 1    21    21      17.7              -17.7           8.13e-16           0.282
+#> 1    21    21      17.7              -17.7           1.96e-15           0.282
 #> # ℹ 1 more variable: inferior_rms_mm <dbl>
 kyphosis_angle(m, upper = 20, lower = 22)   # L1 to L3
 #> # A tibble: 1 × 7
 #>   upper lower angle_deg superior_slope_deg inferior_slope_deg superior_rms_mm
 #>   <int> <int>     <dbl>              <dbl>              <dbl>           <dbl>
-#> 1    20    22  1.55e-15          -7.74e-16           7.74e-16        2.23e-15
+#> 1    20    22 -4.24e-15           2.12e-15          -2.12e-15        6.09e-15
 #> # ℹ 1 more variable: inferior_rms_mm <dbl>
 ```

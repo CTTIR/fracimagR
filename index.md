@@ -1,5 +1,8 @@
 # fracimagR ![fracimagR logo](reference/figures/logo-with-name.png)
 
+The Zenodo DOI `10.5281/zenodo.25522724` is reserved for `fracimagR` and
+will resolve after publication.
+
 Building blocks for fracture imaging in trauma research and teaching.
 `fracimagR` encodes fracture classifications as vectorised functions
 with every definition cited, measures radiograph geometry from

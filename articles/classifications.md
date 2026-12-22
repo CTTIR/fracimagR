@@ -1,5 +1,8 @@
 # Fracture classifications as code
 
+The Zenodo DOI `10.5281/zenodo.25522724` is reserved for `fracimagR` and
+will resolve after publication.
+
 ``` r
 
 library(fracimagR)

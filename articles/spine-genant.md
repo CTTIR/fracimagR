@@ -1,5 +1,8 @@
 # Vertebral fractures: heights, Genant grades and the spinal canal
 
+The Zenodo DOI `10.5281/zenodo.25522724` is reserved for `fracimagR` and
+will resolve after publication.
+
 ``` r
 
 library(fracimagR)
