@@ -3,7 +3,7 @@ Title: Fracture Imaging: Classifications, Radiograph Geometry and CT Fracture Me
 Version: 0.1.0
 Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
                    email = "raban.heller@uni-ulm.de",
-      comment = c(affiliation = "Ulm University"))
+      comment = c(ORCID = "0000-0001-8006-9742", affiliation = "Ulm University"))
 Description: Building blocks for fracture imaging in trauma research and
     teaching. Encodes fracture classifications as vectorised functions:
     a parser for the AO/OTA Fracture and Dislocation Classification

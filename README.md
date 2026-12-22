@@ -7,6 +7,8 @@
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
+The Zenodo DOI `10.5281/zenodo.25522724` is reserved for `fracimagR` and will resolve after publication.
+
 Building blocks for fracture imaging in trauma research and teaching.
 `fracimagR` encodes fracture classifications as vectorised functions with
 every definition cited, measures radiograph geometry from landmarks, and
